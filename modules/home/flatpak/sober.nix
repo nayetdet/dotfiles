@@ -3,10 +3,13 @@ _: {
   services.flatpak.overrides = {
     "org.vinegarhq.Sober" = {
       Context = {
+        devices = [
+          "input"
+        ];
         sockets = [
           "!wayland"
-          "x11"
           "pulseaudio"
+          "x11"
         ];
       };
     };
