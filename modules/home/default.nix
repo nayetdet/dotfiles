@@ -53,6 +53,7 @@
     terraform
     ngrok
     distrobox
+    k3d
     kind
     kubectl
     kubernetes-helm
