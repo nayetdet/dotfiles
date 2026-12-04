@@ -84,6 +84,7 @@
     mtr
     net-tools
     nmap
+    subfinder
     p7zip
     pciutils
     procps
