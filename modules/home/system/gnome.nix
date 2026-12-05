@@ -10,7 +10,6 @@ in
 {
   home.packages =
     (with pkgs; [
-      libgda6
       gsound
     ])
     ++ (with pkgs.gnomeExtensions; [
