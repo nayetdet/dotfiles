@@ -19,6 +19,7 @@
     (self + /modules/home/system/gnome.nix)
     (self + /modules/home/system/nautilus.nix)
     (self + /modules/home/system/nvim.nix)
+    (self + /modules/home/system/orca.nix)
     (self + /modules/home/system/papirus.nix)
     (self + /modules/home/system/scrcpy.nix)
     (self + /modules/home/system/vim.nix)
