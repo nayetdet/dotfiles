@@ -104,7 +104,7 @@
   # Flatpak Packages
   services.flatpak.packages = [
     # Browsers
-    "io.github.ungoogled_software.ungoogled_chromium"
+    "com.brave.Browser"
 
     # Development
     "com.ranfdev.DistroShelf"
