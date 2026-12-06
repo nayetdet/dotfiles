@@ -20,10 +20,6 @@
       url = "github:pfassina/lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    git-hooks = {
-      url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -35,7 +31,6 @@
       self,
       nixpkgs,
       home-manager,
-      git-hooks,
       ...
     }@inputs:
     let
@@ -94,19 +89,30 @@
         pkgs.nixfmt-tree
       );
 
-      checks = nixpkgs.lib.genAttrs systems (system: {
-        pre-commit-check = git-hooks.lib.${system}.run {
-          src = self;
-          hooks = {
-            deadnix = {
-              enable = true;
-              args = [ "--no-lambda-pattern-names" ];
-            };
-            nixfmt.enable = true;
-            statix.enable = true;
-          };
-        };
-      });
+      checks = nixpkgs.lib.genAttrs systems (
+        system:
+        let
+          pkgs = mkPkgs system;
+        in
+        {
+          check =
+            pkgs.runCommand "check"
+              {
+                nativeBuildInputs = with pkgs; [
+                  nixfmt-tree
+                  statix
+                  deadnix
+                ];
+              }
+              ''
+                cd ${self}
+                treefmt --ci
+                statix check
+                deadnix --no-lambda-pattern-names --fail .
+                touch $out
+              '';
+        }
+      );
 
       nixosConfigurations = nixpkgs.lib.mapAttrs (_: mkConfiguration) hosts;
     };
