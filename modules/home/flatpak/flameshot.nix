@@ -1,15 +1,12 @@
 { config, pkgs, ... }:
 let
   flameshotScreenshotsDirectory = "${config.home.homeDirectory}/Pictures/Screenshots";
-  flameshotConfigDirectory = "${config.home.homeDirectory}/.var/app/org.flameshot.Flameshot/config/flameshot";
   flameshotIniPath = "${config.home.homeDirectory}/.var/app/org.flameshot.Flameshot/config/flameshot/flameshot.ini";
   flameshotIni = (pkgs.formats.ini { }).generate "flameshot.ini" {
     General = {
       contrastOpacity = 188;
       saveAfterCopy = true;
       savePath = flameshotScreenshotsDirectory;
-      showAbortNotification = false;
-      showDesktopNotification = false;
       showStartupLaunchMessage = false;
     };
 
@@ -23,8 +20,7 @@ in
   services.flatpak.packages = [ "org.flameshot.Flameshot" ];
   systemd.user.tmpfiles.rules = [
     "d ${flameshotScreenshotsDirectory} 0755 - - -"
-    "d ${flameshotConfigDirectory} 0755 - - -"
-    "L+ ${flameshotIniPath} - - - - ${flameshotIni}"
+    "C ${flameshotIniPath} - - - - ${flameshotIni}"
   ];
 
   systemd.user.services.flameshotScreenshotPermission = {
@@ -49,6 +45,11 @@ in
   };
 
   dconf.settings = {
+    "org/gnome/desktop/notifications/application/org-flameshot-Flameshot" = {
+      application-id = "org.flameshot.Flameshot";
+      enable = false;
+    };
+
     "org/gnome/settings-daemon/plugins/media-keys" = {
       custom-keybindings = [
         "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/"
