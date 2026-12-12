@@ -1,6 +1,7 @@
 { config, pkgs, ... }:
 let
   flameshotScreenshotsDirectory = "${config.home.homeDirectory}/Pictures/Screenshots";
+  flameshotConfigDirectory = "${config.home.homeDirectory}/.var/app/org.flameshot.Flameshot/config/flameshot";
   flameshotIniPath = "${config.home.homeDirectory}/.var/app/org.flameshot.Flameshot/config/flameshot/flameshot.ini";
   flameshotIni = (pkgs.formats.ini { }).generate "flameshot.ini" {
     General = {
@@ -22,7 +23,8 @@ in
   services.flatpak.packages = [ "org.flameshot.Flameshot" ];
   systemd.user.tmpfiles.rules = [
     "d ${flameshotScreenshotsDirectory} 0755 - - -"
-    "C ${flameshotIniPath} - - - - ${flameshotIni}"
+    "d ${flameshotConfigDirectory} 0755 - - -"
+    "L+ ${flameshotIniPath} - - - - ${flameshotIni}"
   ];
 
   systemd.user.services.flameshotScreenshotPermission = {
