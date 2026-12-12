@@ -7,6 +7,8 @@ let
       contrastOpacity = 188;
       saveAfterCopy = true;
       savePath = flameshotScreenshotsDirectory;
+      showAbortNotification = false;
+      showDesktopNotification = false;
       showStartupLaunchMessage = false;
     };
 
