@@ -68,6 +68,7 @@
     yt-dlp
 
     # GNOME Core Apps
+    gnome-clocks
     gnome-disk-utility
     gnome-system-monitor
     gnome-tweaks
