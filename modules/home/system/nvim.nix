@@ -1,7 +1,7 @@
 { inputs, pkgs, ... }: {
   imports = [ inputs.lazyvim.homeManagerModules.default ];
 
-  xdg.dataFile."applications/nvim.desktop".text = ''
+  xdg.dataFile."applications/org.neovim.nvim.desktop".text = ''
     [Desktop Entry]
     Hidden=true
   '';
