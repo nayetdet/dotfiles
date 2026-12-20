@@ -115,7 +115,6 @@
     "io.dbeaver.DBeaverCommunity"
 
     # GNOME Core Apps
-    "ca.desrt.dconf-editor"
     "org.gnome.baobab"
     "org.gnome.Calculator"
     "org.gnome.Decibels"
@@ -146,6 +145,10 @@
     # Remote Access
     "com.anydesk.Anydesk"
     "com.parsecgaming.parsec"
+
+    # Configuration
+    "ca.desrt.dconf-editor"
+    "com.github.tchx84.Flatseal"
 
     # Utilities
     "com.bitwarden.desktop"
