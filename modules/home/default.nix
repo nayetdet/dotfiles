@@ -6,6 +6,7 @@
 }:
 {
   imports = [
+    (self + /modules/home/flatpak/bitwarden.nix)
     (self + /modules/home/flatpak/discord.nix)
     (self + /modules/home/flatpak/firefox.nix)
     (self + /modules/home/flatpak/flameshot.nix)
