@@ -107,6 +107,9 @@
     # Browsers
     "com.brave.Browser"
 
+    # Communication
+    "us.zoom.Zoom"
+
     # Development
     "com.ranfdev.DistroShelf"
     "com.usebruno.Bruno"
