@@ -9,6 +9,7 @@
   hardware.sane = {
     enable = true;
     extraBackends = [ pkgs.sane-airscan ];
+    openFirewall = true;
   };
 
   users.users.${host.user.username}.extraGroups = [ "lpadmin" ];
