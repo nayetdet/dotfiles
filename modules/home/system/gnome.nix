@@ -49,6 +49,7 @@ in
       color-scheme = "prefer-dark";
       enable-hot-corners = false;
       icon-theme = host.theme.iconTheme;
+      toolkit-accessibility = true;
     };
 
     "org/gnome/desktop/screensaver" = {
