@@ -48,6 +48,7 @@ in
       clock-show-weekdate = true;
       color-scheme = "prefer-dark";
       enable-hot-corners = false;
+      gtk-enable-primary-paste = false;
       icon-theme = host.theme.iconTheme;
       toolkit-accessibility = true;
     };
