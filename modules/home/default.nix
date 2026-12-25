@@ -19,6 +19,7 @@
     (self + /modules/home/system/flatpak.nix)
     (self + /modules/home/system/ghostty.nix)
     (self + /modules/home/system/gnome.nix)
+    (self + /modules/home/system/llm-agents.nix)
     (self + /modules/home/system/nautilus.nix)
     (self + /modules/home/system/nvim.nix)
     (self + /modules/home/system/papirus.nix)
@@ -40,10 +41,6 @@
 
   # System Packages
   home.packages = with pkgs; [
-    # AI Development Tools
-    codex
-    github-copilot-cli
-
     # Development Tools
     devcontainer
     git

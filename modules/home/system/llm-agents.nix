@@ -1,0 +1,26 @@
+{ inputs, pkgs, ... }:
+let
+  computerUseLinuxPackage = pkgs.rustPlatform.buildRustPackage {
+    pname = "computer-use-linux";
+    version =
+      (builtins.fromTOML (builtins.readFile "${inputs.computer-use-linux}/Cargo.toml")).package.version;
+    src = inputs.computer-use-linux;
+    cargoLock.lockFile = "${inputs.computer-use-linux}/Cargo.lock";
+    cargoBuildFlags = [ "--bins" ];
+  };
+in
+{
+  programs.github-copilot-cli.enable = true;
+  programs.codex = {
+    enable = true;
+    package = pkgs.codex;
+    plugins = [ "${inputs.computer-use-linux}/plugins/computer-use-linux" ];
+  };
+
+  home.packages = [ computerUseLinuxPackage ];
+  home.sessionVariables = {
+    COMPUTER_USE_LINUX_BIN = "${computerUseLinuxPackage}/bin/computer-use-linux";
+    COMPUTER_USE_LINUX_COSMIC_HELPER = "${computerUseLinuxPackage}/bin/computer-use-linux-cosmic";
+    COMPUTER_USE_LINUX_INDICATOR_BIN = "${computerUseLinuxPackage}/bin/computer-use-linux-indicator";
+  };
+}

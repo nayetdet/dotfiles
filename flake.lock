@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "computer-use-linux": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798149501,
+        "narHash": "sha256-NK4p3pvJQ+eIpaKyo2JOXSIkKFk4zhD7oseQFEihhuo=",
+        "owner": "agent-sh",
+        "repo": "computer-use-linux",
+        "rev": "29bc1cc04358bbde1c9e1e053a329c7fa34a4b1b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "agent-sh",
+        "repo": "computer-use-linux",
+        "type": "github"
+      }
+    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -154,6 +170,7 @@
     },
     "root": {
       "inputs": {
+        "computer-use-linux": "computer-use-linux",
         "home-manager": "home-manager",
         "lazyvim": "lazyvim",
         "nautilus-my-computer": "nautilus-my-computer",
