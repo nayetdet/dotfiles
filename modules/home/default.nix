@@ -11,6 +11,7 @@
     (self + /modules/home/flatpak/firefox.nix)
     (self + /modules/home/flatpak/flameshot.nix)
     (self + /modules/home/flatpak/sober.nix)
+    (self + /modules/home/flatpak/spotify.nix)
     (self + /modules/home/flatpak/steam.nix)
     (self + /modules/home/system/bash.nix)
     (self + /modules/home/system/btop.nix)
@@ -133,12 +134,12 @@
     "org.libreoffice.LibreOffice"
 
     # Downloading
-    "com.vysp3r.ProtonPlus"
     "org.qbittorrent.qBittorrent"
 
-    # Media
-    "com.spotify.Client"
+    # Entertainment
     "com.stremio.Stremio"
+
+    # Screen Recording
     "com.obsproject.Studio"
 
     # Gaming
@@ -149,12 +150,15 @@
     "com.anydesk.Anydesk"
     "com.parsecgaming.parsec"
 
-    # Configuration
+    # Security
+    "com.bitwarden.desktop"
+
+    # Permissions & Tweaks
     "ca.desrt.dconf-editor"
     "com.github.tchx84.Flatseal"
 
     # Utilities
-    "com.bitwarden.desktop"
+    "com.vysp3r.ProtonPlus"
     "com.belmoussaoui.Decoder"
     "net.codelogistics.clicker"
   ];
