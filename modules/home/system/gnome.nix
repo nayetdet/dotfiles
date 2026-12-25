@@ -25,9 +25,6 @@ in
       status-area-horizontal-spacing
     ]);
 
-  home.file.".local/share/gnome-shell/extensions/computer-use-linux@avifenesh.dev".source =
-    "${inputs.computer-use-linux}/gnome-shell-extension/computer-use-linux@avifenesh.dev";
-
   dconf.settings = {
     "org/gnome/desktop/background" = {
       picture-uri = wallpaper;
@@ -76,7 +73,6 @@ in
         "appindicatorsupport@rgcjonas.gmail.com"
         "color-picker@tuberry"
         "copyous@boerdereinar.dev"
-        "computer-use-linux@avifenesh.dev"
         "dash-to-dock@micxgx.gmail.com"
         "ding@rastersoft.com"
         "emoji-copy@felipeftn"

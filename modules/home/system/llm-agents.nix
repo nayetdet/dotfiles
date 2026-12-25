@@ -23,10 +23,15 @@ in
     plugins = [ "${inputs.computer-use-linux}/plugins/computer-use-linux" ];
   };
 
+  home.file.".local/share/gnome-shell/extensions/computer-use-linux@avifenesh.dev".source =
+    "${inputs.computer-use-linux}/gnome-shell-extension/computer-use-linux@avifenesh.dev";
+
   home.packages = [ computerUseLinuxPackage ];
   home.sessionVariables = {
     COMPUTER_USE_LINUX_BIN = "${computerUseLinuxPackage}/bin/computer-use-linux";
     COMPUTER_USE_LINUX_COSMIC_HELPER = "${computerUseLinuxPackage}/bin/computer-use-linux-cosmic";
     COMPUTER_USE_LINUX_INDICATOR_BIN = "${computerUseLinuxPackage}/bin/computer-use-linux-indicator";
   };
+
+  dconf.settings."org/gnome/shell".enabled-extensions = [ "computer-use-linux@avifenesh.dev" ];
 }
