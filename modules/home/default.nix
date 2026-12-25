@@ -129,7 +129,6 @@
 
     # Documents
     "org.libreoffice.LibreOffice"
-    "md.obsidian.Obsidian"
 
     # Downloading
     "org.qbittorrent.qBittorrent"
