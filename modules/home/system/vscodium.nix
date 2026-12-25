@@ -12,6 +12,7 @@
     enable = true;
     package = pkgs.vscodium;
     argvSettings = {
+      "enable-crash-reporter" = false;
       "enable-proposed-api" = [ "s-h-a-d-o-w.dev-containers-oss" ];
     };
 
