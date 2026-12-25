@@ -7,6 +7,11 @@ let
     src = inputs.computer-use-linux;
     cargoLock.lockFile = "${inputs.computer-use-linux}/Cargo.lock";
     cargoBuildFlags = [ "--bins" ];
+    doCheck = false;
+    env = {
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+      CARGO_PROFILE_RELEASE_LTO = "false";
+    };
   };
 in
 {
