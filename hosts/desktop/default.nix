@@ -8,25 +8,23 @@
   ];
 
   # Networking
-  networking.networkmanager.ensureProfiles.profiles = {
-    defaultProfile = {
-      connection = {
-        id = "Wired connection 1";
-        type = "ethernet";
-        interface-name = "enp7s0";
-        autoconnect = true;
-      };
+  networking.networkmanager.ensureProfiles.profiles.defaultProfile = {
+    connection = {
+      id = "Wired connection 1";
+      type = "ethernet";
+      interface-name = "enp7s0";
+      autoconnect = true;
+    };
 
-      ipv4 = {
-        method = "manual";
-        address1 = "192.168.0.100/24";
-        gateway = "192.168.0.1";
-        dns = "9.9.9.9;149.112.112.112;";
-      };
+    ipv4 = {
+      method = "manual";
+      address1 = "192.168.0.100/24";
+      gateway = "192.168.0.1";
+      dns = "9.9.9.9;149.112.112.112;";
+    };
 
-      ipv6 = {
-        method = "auto";
-      };
+    ipv6 = {
+      method = "auto";
     };
   };
 
