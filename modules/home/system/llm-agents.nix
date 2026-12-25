@@ -19,6 +19,7 @@ in
   programs.codex = {
     enable = true;
     package = pkgs.codex;
+    mutableSettings = true;
     plugins = [ "${inputs.computer-use-linux}/plugins/computer-use-linux" ];
   };
 
